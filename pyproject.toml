@@ -1,0 +1,29 @@
+# Package metadata
+[project]
+name = "ipccwg1plot"
+version = "0.1.0"
+description = "Matplotlib styling for IPCC AR7 Working Group I graphs, following the AR7 IPCC Visual Style Guide for Authors."
+readme = "README.md"
+authors = [
+    { name = "Aditya Narayan Rai and Mai Hong" }
+]
+requires-python = ">=3.10" 
+
+# Dependencies authors get automatically
+dependencies = [
+    "matplotlib>=3.8", 
+    "numpy>=1.24",    
+]
+
+# Extra tools only for us (developers), not for authors
+[dependency-groups]
+dev = [
+    "pytest>=8", 
+    "ruff>=0.6", 
+    "ipykernel>=6",  
+]
+
+# How the package is built
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"

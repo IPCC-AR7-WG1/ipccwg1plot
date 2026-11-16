@@ -1,0 +1,23 @@
+# Python bytecode caches, created automatically when code runs
+__pycache__/
+*.py[oc]
+
+# Build outputs, created when the package is built for release
+build/
+dist/
+wheels/
+*.egg-info
+
+# The local virtual environment uv creates; every person rebuilds their own
+.venv
+
+# Caches from our dev tools
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter's autosave copies of notebooks
+.ipynb_checkpoints/
+
+# macOS and Windows system clutter
+.DS_Store
+Thumbs.db
