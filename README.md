@@ -105,3 +105,7 @@ In VS Code, select `.venv` as the Python interpreter and notebook kernel.
 ## Source
 
 Design rules: *AR7 IPCC Visual Style Guide for Authors*, IPCC AR7 WGI Technical Support Unit.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE).
