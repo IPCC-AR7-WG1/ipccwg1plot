@@ -147,7 +147,7 @@ The "General IPCC colours" on Guide p. 17 (IPCC Blue, Warm Blue, Dark Blue, Warm
 | Tick marks | outward | Guide p. 18 (mock-up); Package default | E |
 
 - Keep background guide lines to a minimum (Guide p. 18). Gridlines are light for this reason. **E**
-- Show context information in grey and key content in colour or black (Guide p. 18). **A**, **H**
+- Show context information in grey and key content in colour or black (Guide p. 18). **A** (left to authors)
 
 ## 5. Layout
 
