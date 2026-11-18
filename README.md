@@ -45,7 +45,7 @@ These rules depend on content, so no package can apply them for you:
 ## Requirements
 
 - Python 3.10 or newer
-- **Arial** and **Arial Narrow** installed on your computer (standard on Windows and macOS)
+- - **Arial** and **Arial Narrow** installed on your computer. macOS includes both; on Windows, Arial is built in and Arial Narrow comes with Microsoft Office. If either is missing, the package uses a substitute and shows a warning.
 - [Git](https://git-scm.com/downloads)
 - [uv](https://docs.astral.sh/uv/) (recommended) or pip
 
