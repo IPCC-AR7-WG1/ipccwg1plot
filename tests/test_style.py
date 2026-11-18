@@ -66,3 +66,8 @@ def test_fonts_returned():
     fonts = apply()
     assert set(fonts) == {"main", "narrow"}  # both fonts reported
     assert plt.rcParams["font.family"] == [fonts["main"]]  # main font set for all text
+
+
+def test_active_fonts_remembered():
+    fonts = apply()  # apply the style quietly (helper defined at the top of this file)
+    assert style.active_fonts == fonts  # the choice is stored for other modules to read
