@@ -105,7 +105,7 @@ In VS Code, select `.venv` as the Python interpreter and notebook kernel.
 ## Roadmap
 
 - [x] **Phase 0:** repository setup (uv, package skeleton, README, license)
-- [ ] **Phase 1:** style specification (every guide rule mapped to code)
+- [x] **Phase 1:** style specification (every guide rule mapped to code)
 - [ ] **Phase 2:** core modules (fonts, colours, sizes, style sheet, figure and text helpers, saving, checks)
 - [ ] **Phase 3:** example notebooks and full documentation
 - [ ] **Phase 4:** tests, continuous integration, TSU review
