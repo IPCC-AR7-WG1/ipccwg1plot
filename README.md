@@ -72,7 +72,35 @@ pip install git+https://github.com/IPCC-AR7-WG1/ipccwg1plot
 
 ## Quick start
 
-*Coming in Phase 2: a short example showing a complete styled figure.*
+```python
+import numpy as np
+import ipccwg1plot as ip  # importing the package applies the IPCC style
+
+years = np.arange(1850, 2025)
+temperature = (years - 1850) ** 2 / 25000  # example data
+
+fig, ax = ip.make_figure()  # 180 x 100 mm, the preferred presentation format
+ip.add_headline(fig, "Global surface temperature has risen since 1850",
+                subhead="Annual mean, relative to 1850–1900")
+ip.plot_historical(ax, years, temperature, label="Observed")
+ip.set_axis_labels(ax, y="Temperature change", y_detail="relative to 1850–1900 (°C)")
+
+ip.save_figure(fig, "fig_example", png=True)  # fig_example.svg and fig_example.png
+```
+
+Main functions:
+
+| Function | What it does |
+|---|---|
+| `make_figure(size, panels, height_mm, background)` | Creates a correctly sized figure and its panels |
+| `add_headline(fig, headline, subhead)` | Adds the headline and optional subhead |
+| `add_panel_titles(axes, titles)` | Adds panel titles starting with a), b), c)… |
+| `set_axis_labels(ax, x, y, x_detail, y_detail)` | Bold axis labels with optional detail lines |
+| `label_line(ax, line, text)` | Labels a line directly at its end |
+| `plot_historical(ax, x, y, label)` | Draws historical data as a 0.35 mm black line |
+| `annotate(ax, text, xy, text_xy)` | Adds a plain-language annotation |
+| `save_figure(fig, name, folder, png)` | Checks the figure against the guide, then saves SVG (and PNG) |
+| `colors` | All IPCC colours, e.g. `ip.colors.AR6["SSP2-4.5"]` |
 
 ---
 
@@ -106,7 +134,7 @@ In VS Code, select `.venv` as the Python interpreter and notebook kernel.
 
 - [x] **Phase 0:** repository setup (uv, package skeleton, README, license)
 - [x] **Phase 1:** style specification (every guide rule mapped to code)
-- [ ] **Phase 2:** core modules (fonts, colours, sizes, style sheet, figure and text helpers, saving, checks)
+- [x] **Phase 2:** core modules (fonts, colours, sizes, style sheet, figure and text helpers, saving, checks)
 - [ ] **Phase 3:** example notebooks and full documentation
 - [ ] **Phase 4:** tests, continuous integration, TSU review
 - [ ] **Phase 5:** v0.1.0 release and author pilot
