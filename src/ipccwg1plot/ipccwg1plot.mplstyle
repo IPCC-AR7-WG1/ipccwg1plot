@@ -1,0 +1,61 @@
+## ipccwg1plot style sheet: matplotlib defaults for IPCC AR7 WGI graphs
+## Values come from docs/style_spec.md. Sizes in points (pt); 1 pt = 0.3528 mm.
+## Colours are written WITHOUT '#', because '#' starts a comment in this file.
+
+## Figure (spec section 1)
+figure.figsize: 7.087, 3.937          # presentation format, 180 x 100 mm, in inches
+figure.facecolor: FFFFFF              # white figure background
+
+## Text (spec section 2)
+font.size: 8                          # base size for text without its own setting
+text.color: 000000                    # all text black unless set otherwise
+
+## Axes (spec sections 2, 3.1 and 4)
+axes.facecolor: FFFFFF                # white panel background (light grey is optional, set per panel)
+axes.edgecolor: 6E6868                # axis lines grey (on white panels)
+axes.linewidth: 0.57                  # axis lines 0.2 mm
+axes.spines.top: False                # no top axis line
+axes.spines.right: False              # no right axis line
+axes.labelsize: 8                     # axis labels 8 pt
+axes.labelweight: bold                # axis labels bold (main line)
+axes.labelcolor: 6E6868               # axis labels grey (on white panels)
+axes.titlesize: 10                    # panel titles 10 pt
+axes.titleweight: bold                # panel titles bold
+axes.titlecolor: 000000               # panel titles black
+axes.titlelocation: left              # panel titles aligned to the left
+axes.prop_cycle: cycler('color', ['112649', 'CD9452', '96B8CA', '9C3122', '275C7B', 'EAADA0', '965E29', '5492CD', 'DB7A52', 'F5D0CC', 'AE5E53', 'E2C5A3'])  # 12-colour data palette, default order
+
+## Gridlines (spec section 4)
+axes.grid: True                       # show gridlines
+axes.grid.axis: y                     # horizontal gridlines only
+axes.axisbelow: True                  # gridlines drawn behind the data
+grid.color: CAC7C7                    # very light grey
+grid.linewidth: 0.57                  # 0.2 mm
+
+## Ticks (spec sections 2 and 4)
+xtick.direction: out                  # tick marks point outward
+ytick.direction: out
+xtick.color: 6E6868                   # tick marks grey (on white panels)
+ytick.color: 6E6868
+xtick.labelcolor: 000000              # tick labels black
+ytick.labelcolor: 000000
+xtick.labelsize: 7                    # tick labels 7 pt
+ytick.labelsize: 7
+xtick.major.width: 0.57               # tick marks 0.2 mm wide
+ytick.major.width: 0.57
+xtick.minor.width: 0.57
+ytick.minor.width: 0.57
+
+## Lines (spec section 4)
+lines.linewidth: 1.0                  # default data line width, 0.35 mm
+
+## Legend (spec section 2)
+legend.fontsize: 7                    # legend labels 7 pt
+legend.labelcolor: 000000             # legend labels black
+
+## Saving (spec section 7)
+savefig.format: svg                   # SVG by default
+savefig.dpi: 300                      # resolution for PNG
+savefig.bbox: standard                # keep the exact figure size (no cropping)
+savefig.facecolor: FFFFFF             # white background in saved files
+svg.fonttype: none                    # keep text as editable text in the SVG
