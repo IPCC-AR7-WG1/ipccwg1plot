@@ -21,6 +21,5 @@ First version, to be released as 0.1.0.
 
 ### Known issues
 
-- Arial Narrow was not detected on one Windows computer; to be checked on computers where it is installed (Phase 4).
 - Long panel titles do not wrap and can be cut off when panels sit side by side; keep titles short.
-- On Windows, scripts that open plot windows with the Python installed by uv may fail with an `init.tcl` error; see Troubleshooting in the README. Notebooks are not affected.
+- On Windows, scripts that open plot windows with the Python installed by uv may fail with an `init.tcl` error; see Troubleshooting in the README. Notebooks are not affected.S

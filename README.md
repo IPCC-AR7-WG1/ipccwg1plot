@@ -1,5 +1,7 @@
 # ipccwg1plot
 
+[![Tests](https://github.com/IPCC-AR7-WG1/ipccwg1plot/actions/workflows/tests.yml/badge.svg)](https://github.com/IPCC-AR7-WG1/ipccwg1plot/actions/workflows/tests.yml)
+
 **Matplotlib styling for IPCC AR7 Working Group I graphs.**
 
 `ipccwg1plot` applies the design rules of the *AR7 IPCC Visual Style Guide for Authors* (figure size, fonts, font sizes, colours, line widths, headlines, panel titles and export format) so chapter authors can focus on their science, not on design settings.
@@ -179,6 +181,8 @@ uv run ruff check .                                      # check code style
 
 In VS Code, select `.venv` as the Python interpreter and notebook kernel.
 All values in the code come from [docs/style_spec.md](docs/style_spec.md): change a value there first, then in the code.
+
+Before pushing, run `uv run ruff check .` and `uv run pytest -q`: GitHub Actions runs the same checks on every push.
 
 ---
 
