@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version numbers follow [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH, where MAJOR changes can break existing figure code, MINOR adds features, and PATCH fixes bugs.
+
+## [Unreleased]
+
+First version, to be released as 0.1.0.
+
+### Added
+
+- **Figures:** `make_figure` with the three style-guide sizes (presentation 180 × 100 mm, full page 180 × up to 225 mm, single column 88 × up to 225 mm), panels in reading order, and the optional light grey panel background `#F2F2F3` with matching axis grey.
+- **Text:** `add_headline` (with automatic wrapping and space for the headline and subhead), `add_panel_titles` (automatic a), b), c)), `set_axis_labels` (bold main line plus regular detail line), `label_line` (direct line labels) and `annotate` (plain-language annotations).
+- **Lines:** `plot_historical` for the 0.35 mm black historical-data line.
+- **Colours:** 12-colour data palette (default contrast order and original order), 2–4 variable palette, AR6 and AR7 scenario colours, Global Warming Level fill and line colours, text, axis, background and no-data colours.
+- **Style sheet:** fonts, font sizes, colours, line widths, light horizontal gridlines, left and bottom axis lines, outward ticks, and SVG/PNG save settings, applied on import.
+- **Fonts:** uses Arial and Arial Narrow from the author's computer, with a warning and a substitute font if either is missing.
+- **Saving:** `save_figure` saves SVG by default (editable text, exact figure size) and PNG at 300 dpi on request.
+- **Checks:** `check_figure`, run by `save_figure`, warns about a missing headline, changed or oversized figure, untitled panels, lines below the minimum width, and substitute fonts.
+- **Examples:** five notebooks: quick start (style guide p. 18 mock-up), multi-panel figure, scenario colours, Global Warming Levels, colour gallery.
+- **Documentation:** README, style specification, API reference and author checklist.
+
+### Known issues
+
+- Arial Narrow was not detected on one Windows computer; to be checked on computers where it is installed (Phase 4).
+- Long panel titles do not wrap and can be cut off when panels sit side by side; keep titles short.
+- On Windows, scripts that open plot windows with the Python installed by uv may fail with an `init.tcl` error; see Troubleshooting in the README. Notebooks are not affected.

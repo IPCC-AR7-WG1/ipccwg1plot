@@ -187,7 +187,7 @@ All values in the code come from [docs/style_spec.md](docs/style_spec.md): chang
 - [x] **Phase 0:** repository setup (uv, package skeleton, README, license)
 - [x] **Phase 1:** style specification (every guide rule mapped to code)
 - [x] **Phase 2:** core modules (fonts, colours, sizes, style sheet, figure and text helpers, saving, checks)
-- [ ] **Phase 3:** example notebooks and full documentation
+- [x] **Phase 3:** example notebooks and full documentation
 - [ ] **Phase 4:** tests, continuous integration, TSU review
 - [ ] **Phase 5:** v0.1.0 release and author pilot
 
