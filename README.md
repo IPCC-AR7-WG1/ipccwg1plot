@@ -32,7 +32,7 @@ Captions are **not** drawn by the package. They stay outside the figure, as the 
 
 ### What you still need to do as an author
 
-These rules depend on content, so no package can apply them for you:
+These rules depend on content, so no package can apply them for you (full list: [docs/author_checklist.md](docs/author_checklist.md)):
 
 - Write a headline a non-specialist can understand.
 - Spell out every acronym in headlines, subheads, panel titles and labels.
@@ -45,7 +45,7 @@ These rules depend on content, so no package can apply them for you:
 ## Requirements
 
 - Python 3.10 or newer
-- - **Arial** and **Arial Narrow** installed on your computer. macOS includes both; on Windows, Arial is built in and Arial Narrow comes with Microsoft Office. If either is missing, the package uses a substitute and shows a warning.
+- **Arial** and **Arial Narrow** installed on your computer. macOS includes both; on Windows, Arial is built in and Arial Narrow comes with Microsoft Office. If either is missing, the package uses a substitute and shows a warning.
 - [Git](https://git-scm.com/downloads)
 - [uv](https://docs.astral.sh/uv/) (recommended) or pip
 
@@ -88,7 +88,7 @@ ip.set_axis_labels(ax, y="Temperature change", y_detail="relative to 1850–1900
 ip.save_figure(fig, "fig_example", png=True)  # fig_example.svg and fig_example.png
 ```
 
-Main functions:
+Main functions (full details: [docs/api.md](docs/api.md)):
 
 | Function | What it does |
 |---|---|
@@ -102,6 +102,55 @@ Main functions:
 | `save_figure(fig, name, folder, png)` | Checks the figure against the guide, then saves SVG (and PNG) |
 | `colors` | All IPCC colours, e.g. `ip.colors.AR6["SSP2-4.5"]` |
 
+## Examples
+
+Notebooks in the [examples](examples) folder, each with its finished figures shown:
+
+| Notebook | What it shows |
+|---|---|
+| [01_quickstart.ipynb](examples/01_quickstart.ipynb) | The style guide's example figure (p. 18), step by step |
+| [02_multi_panel.ipynb](examples/02_multi_panel.ipynb) | A four-panel figure with a), b), c), d) titles, and what happens when a title is missing |
+| [03_scenarios.ipynb](examples/03_scenarios.ipynb) | AR6 (SSP) and AR7 scenario colours with direct line labels |
+| [04_warming_levels.ipynb](examples/04_warming_levels.ipynb) | Global Warming Level line and fill colours |
+| [05_colour_gallery.ipynb](examples/05_colour_gallery.ipynb) | Every colour in the package, with hex codes and names |
+
+All example data is made up.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/style_spec.md](docs/style_spec.md) | Every design rule, its exact value, its source and how the package handles it |
+| [docs/api.md](docs/api.md) | Every function and its arguments |
+| [docs/author_checklist.md](docs/author_checklist.md) | Rules authors must follow themselves |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
+
+---
+
+## Troubleshooting
+
+**Warning: "'Arial Narrow' is not installed"**
+Tick and line labels use Arial instead. Install Arial Narrow (included with Microsoft Office).
+If it is already installed, matplotlib's font list may be out of date: run
+`python -c "import matplotlib; print(matplotlib.get_cachedir())"`, delete the `fontlist-*.json`
+file in that folder, and restart Python.
+
+**Warnings when saving a figure**
+`save_figure` checks the figure against the style guide and warns about problems such as a missing
+headline, a changed figure size, an untitled panel or a line that is too thin. The figure is still saved;
+each message says how to fix the problem.
+
+**The figure in the notebook looks slightly different from the saved file**
+The notebook preview is trimmed to its content. The saved SVG is the real figure, at exactly its preset size.
+
+**Windows: "Can't find a usable init.tcl" when running a script**
+This can happen with the Python that uv installs, when a script opens a plot window (`plt.show()`).
+Notebooks are not affected. Set `TCL_LIBRARY` to the `tcl8.6` folder named in the error message, then run the script again:
+
+```powershell
+$env:TCL_LIBRARY = "C:\Users\<you>\AppData\Roaming\uv\python\<python version folder>\tcl\tcl8.6"
+```
+
 ---
 
 ## Repository structure
@@ -111,9 +160,10 @@ ipccwg1plot/
 ├── src/ipccwg1plot/   # the package code
 ├── tests/             # automated tests
 ├── examples/          # example notebooks
-├── docs/              # style specification and API notes
+├── docs/              # style specification, API reference, author checklist
 ├── pyproject.toml     # package metadata and dependencies
 ├── uv.lock            # exact dependency versions
+├── CHANGELOG.md       # version history
 └── LICENSE            # Apache License 2.0
 ```
 
@@ -124,9 +174,11 @@ git clone https://github.com/IPCC-AR7-WG1/ipccwg1plot   # get the code
 cd ipccwg1plot
 uv sync                                                  # create .venv with all dependencies
 uv run pytest -q                                         # run the tests
+uv run ruff check .                                      # check code style
 ```
 
 In VS Code, select `.venv` as the Python interpreter and notebook kernel.
+All values in the code come from [docs/style_spec.md](docs/style_spec.md): change a value there first, then in the code.
 
 ---
 
