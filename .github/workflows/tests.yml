@@ -1,0 +1,26 @@
+name: Tests  # name shown in the GitHub "Actions" tab
+
+# When to run: on every push to main, and on every pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}  # run on the operating system chosen in the matrix below
+    strategy:
+      fail-fast: false  # keep running the other combinations if one fails, so we see every problem
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]  # Linux, Windows and macOS
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]  # every Python version we support
+    steps:
+      - uses: actions/checkout@v4  # download the repository code onto the test computer
+      - uses: astral-sh/setup-uv@v6  # install uv
+        with:
+          python-version: ${{ matrix.python-version }}  # tell uv which Python to use for this run
+      - run: uv sync --locked  # install exactly the versions in uv.lock; fails if uv.lock is out of date
+      - run: uv run ruff check .  # code style check
+      - run: uv run pytest -q  # all tests
+      # Print which fonts the package found (macOS has Arial and Arial Narrow pre-installed)
+      - run: uv run python -c "import ipccwg1plot; print('Fonts in use:', ipccwg1plot.style.active_fonts)"
