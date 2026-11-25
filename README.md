@@ -184,6 +184,8 @@ All values in the code come from [docs/style_spec.md](docs/style_spec.md): chang
 
 Before pushing, run `uv run ruff check .` and `uv run pytest -q`: GitHub Actions runs the same checks on every push.
 
+**Visual check.** One GitHub Actions job (Linux, Python 3.12) compares the quick start figure with `tests/baseline/quickstart.png`. If a design change is intended and this check fails, download the `visual-results` artifact from the failed run, check the new image (and the `-failed-diff.png` image), and replace the reference image with it.
+
 ---
 
 ## Roadmap
