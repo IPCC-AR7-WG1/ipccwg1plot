@@ -21,3 +21,6 @@ wheels/
 # macOS and Windows system clutter
 .DS_Store
 Thumbs.db
+
+# Images written by the visual check
+visual-results/

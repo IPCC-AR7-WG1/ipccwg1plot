@@ -26,6 +26,19 @@ jobs:
           python-version: ${{ matrix.python-version }}  # tell uv which Python to use for this run
       - run: uv sync --locked  # install exactly the versions in uv.lock; fails if uv.lock is out of date
       - run: uv run ruff check .  # code style check
-      - run: uv run pytest -q  # all tests
+      - run: uv run pytest -q  # all tests (the visual check is skipped here)
       # Print which fonts the package found (macOS has Arial and Arial Narrow pre-installed)
       - run: uv run python -c "import ipccwg1plot; print('Fonts in use:', ipccwg1plot.style.active_fonts)"
+      # Visual check: on one job only (Linux, Python 3.12), where the rendering is always the same
+      - name: Visual check
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        run: uv run pytest -q tests/test_visual.py
+        env:
+          RUN_VISUAL_TEST: "1"  # switch the visual test on for this step
+      # Keep the images from the visual check for download, even (especially) when it fails
+      - name: Upload visual check images
+        if: always() && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-results  # name of the download on the run's page
+          path: visual-results/  # the folder the test writes its images to
