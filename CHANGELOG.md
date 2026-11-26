@@ -18,7 +18,7 @@ First version, to be released as 0.1.0.
 - **Checks:** `check_figure`, run by `save_figure`, warns about a missing headline, changed or oversized figure, untitled panels, lines below the minimum width, and substitute fonts.
 - **Examples:** five notebooks: quick start (style guide p. 18 mock-up), multi-panel figure, scenario colours, Global Warming Levels, colour gallery.
 - **Documentation:** README, style specification, API reference and author checklist.
-- - **Testing:** automated tests on Windows, macOS and Linux for Python 3.10–3.15 on every push, plus a visual check of the quick start figure against a stored reference image.
+- **Testing:** automated tests on Windows, macOS and Linux for Python 3.10–3.15 on every push, plus a visual check of the quick start figure against a stored reference image.
 
 ### Known issues
 
