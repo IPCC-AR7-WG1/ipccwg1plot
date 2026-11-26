@@ -4,7 +4,9 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
-First version, to be released as 0.1.0.
+## [0.1.0] - 2026-11-26
+
+First pilot release. Design review is in progress.
 
 ### Added
 

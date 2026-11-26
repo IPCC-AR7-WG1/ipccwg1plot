@@ -6,7 +6,7 @@
 
 `ipccwg1plot` applies the design rules of the *AR7 IPCC Visual Style Guide for Authors* (figure size, fonts, font sizes, colours, line widths, headlines, panel titles and export format) so chapter authors can focus on their science, not on design settings.
 
-> **Status:** in development (v0.1.0). Not yet ready for chapter figures.
+> **Status:** v0.1.0, pilot release. The design review is in progress.
 > A companion package for maps, `ipccwg1maps`, will follow.
 
 ---
@@ -60,17 +60,23 @@ The first install will ask you to sign in to GitHub.
 
 ```bash
 # In a uv project (a folder with a pyproject.toml): adds ipccwg1plot as a dependency
-uv add git+https://github.com/IPCC-AR7-WG1/ipccwg1plot
+uv add "git+https://github.com/IPCC-AR7-WG1/ipccwg1plot@v0.1.0"
 
 # In any other environment: installs it without changing any project files
-uv pip install git+https://github.com/IPCC-AR7-WG1/ipccwg1plot
+uv pip install "git+https://github.com/IPCC-AR7-WG1/ipccwg1plot@v0.1.0"
 ```
 
 **With pip:**
 
 ```bash
-pip install git+https://github.com/IPCC-AR7-WG1/ipccwg1plot
+pip install "git+https://github.com/IPCC-AR7-WG1/ipccwg1plot@v0.1.0"
 ```
+
+**Without Git:** download `ipccwg1plot-0.1.0-py3-none-any.whl` from the
+[Releases page](https://github.com/IPCC-AR7-WG1/ipccwg1plot/releases) and install it with
+`pip install ipccwg1plot-0.1.0-py3-none-any.whl` (or `uv pip install ...`).
+
+**Updating to a newer version:** run the same command with the new version number, e.g. `@v0.2.0`.
 
 ## Quick start
 
@@ -195,7 +201,7 @@ Before pushing, run `uv run ruff check .` and `uv run pytest -q`: GitHub Actions
 - [x] **Phase 2:** core modules (fonts, colours, sizes, style sheet, figure and text helpers, saving, checks)
 - [x] **Phase 3:** example notebooks and full documentation
 - [ ] **Phase 4:** tests, continuous integration, TSU review
-- [ ] **Phase 5:** v0.1.0 release and author pilot
+- [x] **Phase 5:** v0.1.0 release and author pilot
 
 
 ## Source
