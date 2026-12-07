@@ -28,7 +28,7 @@ DATA = [
 ]
 
 # Palette for 2-4 variables
-DATA_2_TO_4 = ["#112649", "#5492CD", "#4E8FCC", "#D5E4EF"]
+DATA_2_TO_4 = ["#112649", "#5492CD", "#A3BDE3", "#D5E4EF"]
 
 # AR6 scenarios
 AR6 = {

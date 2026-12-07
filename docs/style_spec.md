@@ -78,7 +78,7 @@ Replaces the "up to 10 variables" palette on Guide p. 17 (TSU).
 
 ### 3.3 Palette for 2–4 variables
 
-`#112649`, `#5492CD`, `#4E8FCC`, `#D5E4EF` (Guide p. 17). **H**
+`#112649`, `#5492CD`, `#A3BDE3`, `#D5E4EF` (Guide p. 17; third colour corrected by the TSU). **H**
 
 ### 3.4 AR6 scenarios
 
@@ -209,3 +209,4 @@ These depend on content and cannot be automated (Guide pp. 15–18):
 - **2026-12-07**: annotations changed to Arial italic (TSU review).
 - **2026-12-07**: historical data line 0.5 mm, to stand apart from the AR7 High-to-Low scenario (TSU review).
 - **2026-12-07**: single data palette order (TSU order); contrast-ordered version removed (TSU review).
+- **2026-12-07**: third colour of the 2–4 variable palette corrected to `#A3BDE3` (TSU review).

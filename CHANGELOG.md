@@ -14,6 +14,10 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 
 - `ip.colors.DATA_ORIGINAL_ORDER`: use `ip.colors.DATA`, which now has the same order.
 
+### Fixed
+
+- Third colour of the 2–4 variable palette corrected to `#A3BDE3` (was `#4E8FCC`, an error in the style guide).
+
 ## [0.1.0] - 2026-11-26
 
 First pilot release. Design review is in progress.

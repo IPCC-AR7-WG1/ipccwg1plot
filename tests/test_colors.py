@@ -46,6 +46,10 @@ def test_data_palette_order():
     assert len(set(colors.DATA)) == 12  # no colour appears twice
 
 
+def test_palette_2_to_4():
+    assert colors.DATA_2_TO_4[2] == "#A3BDE3"  # corrected third colour (TSU)
+
+
 def test_ar7_names_match_codes():
     assert colors.AR7.keys() == colors.AR7_NAMES.keys()  # every code has a name and vice versa
 
