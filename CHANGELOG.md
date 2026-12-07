@@ -9,6 +9,9 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 - Annotations now use Arial italic, the closest Arial style to the preferred handwritten font.
 - Historical data line is now 0.5 mm (was 0.35 mm), to stand apart from scenario lines of similar tone.
 - The data palette `ip.colors.DATA` now uses the TSU order, whose gradual transitions avoid striping.
+- `make_figure(background=True)` now makes only the graph area light grey; the grey box around whole panels is removed.
+- Y-axis labels are centred between the panel's edge and its tick labels.
+- The headline and subhead now start exactly on the first panel's y-axis line.
 
 ### Removed
 

@@ -2,9 +2,8 @@
 
 import string
 
-from . import colors, figure, style
+from . import colors, style  # colour values and the active fonts
 
-MARGIN_MM = 2  # gap between the figure edge and the headline, and below the subhead
 HEADLINE_SIZE = 14  # headline: Arial Bold 14 pt
 SUBHEAD_SIZE = 10  # subhead: Arial 10 pt
 LABEL_SIZE = 7  # line labels: Arial Narrow 7 pt
@@ -13,62 +12,27 @@ DETAIL_SIZE = 8  # axis label detail line: Arial 8 pt, regular
 LINE_LABEL_GAP_PT = 3  # gap between the end of a line and its label, in points
 
 
-def _mm_to_pixels(fig, mm):
-    """Convert a distance in mm to pixels on this figure."""
-    return mm / 25.4 * fig.dpi  # mm -> inches -> pixels
-
-
-def _wrap(fig, text_object, max_width_px):
-    """Insert line breaks into a text so that no line is wider than max_width_px."""
-    renderer = fig.canvas.get_renderer()  # the tool that measures text on screen
-    words = text_object.get_text().split()  # the text, word by word
-    lines = [words[0]]  # start the first line with the first word
-    for word in words[1:]:
-        text_object.set_text(lines[-1] + " " + word)  # try adding the next word to the current line
-        if text_object.get_window_extent(renderer).width > max_width_px:
-            lines.append(word)  # too wide: start a new line with this word
-        else:
-            lines[-1] += " " + word  # fits: keep the word on the current line
-    text_object.set_text("\n".join(lines))  # put the wrapped text back
-
-
 def add_headline(fig, headline, subhead=None):
-    """Add the headline (and optional subhead) at the top left and keep space for them.
+    """Add the headline (and optional subhead) at the top of the figure.
 
-    Long headlines are wrapped onto several lines to fit the figure width.
+    They line up with the first panel's y-axis line, wrap to fit the figure width,
+    and the panels move down to make room. The exact placement happens each time the figure is drawn.
     """
-    fig_width_px = fig.bbox.width  # figure width in pixels
-    fig_height_px = fig.bbox.height  # figure height in pixels
-    margin_px = _mm_to_pixels(fig, MARGIN_MM)  # outer margin in pixels
-    max_width_px = fig_width_px - 2 * margin_px  # text may use the full width minus the margins
-
-    # Headline: top-left corner, bold, black
-    x = margin_px / fig_width_px  # left edge, as a fraction of the figure width
-    top = 1 - margin_px / fig_height_px  # top edge, as a fraction of the figure height
     head = fig.text(
-        x, top, headline,
+        0, 1, headline,  # temporary position; placed properly when the figure is drawn
         fontsize=HEADLINE_SIZE, fontweight="bold", color=colors.BLACK,
         ha="left", va="top",  # anchor the text by its top-left corner
     )
     head.set_in_layout(False)  # the layout must not move the panels around this text
-    _wrap(fig, head, max_width_px)  # break long headlines onto several lines
-    bottom_px = head.get_window_extent(fig.canvas.get_renderer()).y0  # lowest point of the headline
+    texts = [head]
 
-    # Subhead (optional): directly below the headline, regular weight, black
-    if subhead:
-        sub_top = (bottom_px - _mm_to_pixels(fig, 1)) / fig_height_px  # 1 mm below the headline
-        sub = fig.text(
-            x, sub_top, subhead,
-            fontsize=SUBHEAD_SIZE, color=colors.BLACK, ha="left", va="top",
-        )
+    if subhead:  # optional subhead: regular weight, black
+        sub = fig.text(0, 1, subhead, fontsize=SUBHEAD_SIZE, color=colors.BLACK, ha="left", va="top")
         sub.set_in_layout(False)
-        _wrap(fig, sub, max_width_px)
-        bottom_px = sub.get_window_extent(fig.canvas.get_renderer()).y0  # new lowest point
+        texts.append(sub)
 
-    # Keep the space from the top of the figure down to the text, plus a margin, free of panels
-    header_mm = (fig_height_px - bottom_px) / fig.dpi * 25.4 + MARGIN_MM
-    figure.set_header_height(fig, header_mm)
-
+    # Remember the texts; IPCCFigure places them every time the figure is drawn
+    fig.ipcc_header = {"headline": headline, "subhead": subhead, "texts": texts}
     fig.ipcc_headline = headline  # remember the headline for the save checks
     return head
 
@@ -106,10 +70,11 @@ def set_axis_labels(ax, x=None, y=None, x_detail=None, y_detail=None):
             ha="center", va="top", fontsize=DETAIL_SIZE, fontweight="normal", color=grey,
         )
     if y_detail:
-        # Move the main label outward to make room for the detail line between it and the axis
+        # Make room for the detail line between the main label and the tick labels
+        # (the exact spacing is then set when the figure is drawn)
         ax.yaxis.labelpad += DETAIL_SIZE * 1.2  # one line of detail text, in points
-        # Detail line just right of the (rotated) vertical axis label, in the space just made
-        ax.annotate(
+        # Detail line just right of the (rotated) vertical axis label
+        ax.ipcc_y_detail = ax.annotate(
             y_detail, xy=(1, 0.5), xycoords=ax.yaxis.label,
             xytext=(1, 0), textcoords="offset points",
             ha="left", va="center", rotation=90, fontsize=DETAIL_SIZE, fontweight="normal", color=grey,

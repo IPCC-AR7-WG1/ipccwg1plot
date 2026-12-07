@@ -47,7 +47,7 @@ Creates a figure at a size from the style guide, with styled panels.
 | `size` | `"presentation"` (180 × 100 mm), `"full_page"` (180 × 225 mm) or `"single_column"` (88 × 100 mm) | `"presentation"` |
 | `panels` | `(rows, columns)` of panels, e.g. `(1, 2)` for two side by side | `(1, 1)` |
 | `height_mm` | Custom height for `"full_page"` or `"single_column"`, up to 225 mm | preset height |
-| `background` | `True` gives every panel the light grey box `#F2F2F3`; axis colours switch to `#635F60` automatically | `False` |
+| `background` | `True` makes the graph area (inside the axes) light grey `#F2F2F3`; axis colours switch to `#635F60` automatically | `False` (white) |
 
 **Returns** `(fig, axes)`:
 
@@ -62,7 +62,7 @@ fig, axes = ip.make_figure(size="full_page", height_mm=160, panels=(2, 2), backg
 fig, axes = ip.make_figure(size="single_column", height_mm=150, panels=(2, 1))
 ```
 
-**Done automatically:** figure size, panel spacing (nothing is cut off at the edges), tick labels in Arial Narrow, axis grey matching the panel background.
+**Done automatically:** figure size, panel spacing (nothing is cut off at the edges), y-axis labels centred between the panel edge and the tick labels, tick labels in Arial Narrow, axis grey matching the graph area.
 
 ---
 
@@ -70,7 +70,7 @@ fig, axes = ip.make_figure(size="single_column", height_mm=150, panels=(2, 1))
 
 ### `add_headline(fig, headline, subhead=None)`
 
-Adds the headline (Arial Bold 14 pt) and optional subhead (Arial 10 pt) at the top left, and moves the panels down to make room. Long text wraps onto several lines automatically.
+Adds the headline (Arial Bold 14 pt) and optional subhead (Arial 10 pt) above the panels. Both start exactly on the first panel's y-axis line, wrap onto several lines if needed, and the panels move down to make room. They are placed each time the figure is drawn, so axis labels can be added before or after the headline.
 
 | Argument | Meaning |
 |---|---|

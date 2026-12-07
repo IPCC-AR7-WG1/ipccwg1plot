@@ -60,11 +60,11 @@ All colours are written as hex codes. Black is always `#000000`, never `'black'`
 
 ### 3.1 Text, axes and backgrounds
 
-| Use | White panel | Light grey panel | Source | Handling |
+| Use | White graph area | Light grey graph area | Source | Handling |
 |---|---|---|---|---|
 | Headline, subhead, panel titles, tick labels, line and legend labels, annotations | `#000000` | `#000000` | Guide p. 18 | E |
 | Axis lines, tick marks, axis labels | `#6E6868` | `#635F60` | Guide p. 17 | E (switched automatically) |
-| Panel background | `#FFFFFF` | `#F2F2F3` | Guide p. 18 | H (optional) |
+| Graph area (inside the axes) | `#FFFFFF` | `#F2F2F3` | Guide p. 18; TSU | H (optional) |
 | No data / not assessed | `#CAC7C7` | `#CAC7C7` | Guide p. 17 | H |
 
 ### 3.2 Data-visualisation palette (12 colours)
@@ -144,9 +144,10 @@ The "General IPCC colours" on Guide p. 17 (IPCC Blue, Warm Blue, Dark Blue, Warm
 | Rule | Source | Handling |
 |---|---|---|
 | Every figure has a headline | Guide p. 15 | C |
-| Headline and subhead sit at the top left, above all panels | Guide p. 15, 18 | E |
+| Headline and subhead sit above all panels and start exactly on the first panel's y-axis line | Guide p. 15, 18; TSU | E |
+| The graph area (inside the axes) can be white (default) or light grey; there is no grey box around panels | TSU | H |
+| Each y-axis label is centred between the panel's edge and its tick labels | TSU | E |
 | Multi-panel figures: one headline for the whole figure, plus a title for each panel | Guide p. 15 | E, C |
-| Each panel can have the optional light grey background box | Guide p. 18 | H |
 | Captions are kept outside the figure and not drawn by the package | Guide p. 14 | E |
 
 ## 6. Labelling
@@ -210,3 +211,4 @@ These depend on content and cannot be automated (Guide pp. 15–18):
 - **2026-12-07**: historical data line 0.5 mm, to stand apart from the AR7 High-to-Low scenario (TSU review).
 - **2026-12-07**: single data palette order (TSU order); contrast-ordered version removed (TSU review).
 - **2026-12-07**: third colour of the 2–4 variable palette corrected to `#A3BDE3` (TSU review).
+- **2026-12-07**: graph area white or light grey, no grey box around panels; y-axis labels centred between panel edge and tick labels; headline and subhead aligned with the first y-axis (TSU review).

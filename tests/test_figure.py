@@ -67,3 +67,24 @@ def test_header_space_moves_panels_down():
     panel_top = ax.get_window_extent().y1  # top edge of the panel, in pixels from the bottom
     free_line = fig.bbox.height * (1 - 20 / 100)  # 20 mm below the top of a 100 mm figure
     assert panel_top <= free_line  # the panel stays below the reserved space
+
+
+def test_no_grey_box_around_panels():
+    fig, _ = figure.make_figure(background=True)
+    assert fig.subfigs[0].get_facecolor() != to_rgba(colors.LIGHT_GREY_BACKGROUND)  # only the graph area is grey
+
+
+def test_y_label_centred_between_panel_edge_and_tick_labels():
+    fig, axes = figure.make_figure(panels=(1, 2))
+    for ax in axes:
+        ax.plot([0, 1], [0, 100])
+        ax.set_ylabel("Temperature change")
+    fig.canvas.draw()  # run the layout
+    renderer = fig.canvas.get_renderer()
+    ax = axes[1]  # the right-hand panel: its edge is next to the left-hand panel
+    edge = fig.subfigs[1].bbox.x0  # left edge of the panel's cell
+    label = ax.yaxis.label.get_window_extent(renderer)  # the y-axis label
+    ticks = min(t.get_window_extent(renderer).x0 for t in ax.get_yticklabels() if t.get_text())
+    space_left = label.x0 - edge  # white space between the panel edge and the label
+    space_right = ticks - label.x1  # white space between the label and the tick labels
+    assert abs(space_left - space_right) < 1  # equal within 1 pixel

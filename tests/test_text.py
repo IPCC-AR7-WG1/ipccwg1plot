@@ -29,6 +29,7 @@ def test_headline_style_and_memory():
 def test_long_headline_is_wrapped():
     fig, _ = figure.make_figure(size="single_column")  # narrow figure, so wrapping is needed
     head = text.add_headline(fig, "A very long headline that cannot possibly fit on one line of a narrow figure")
+    fig.canvas.draw()  # the headline is placed and wrapped when the figure is drawn
     assert "\n" in head.get_text()  # broken onto several lines
 
 
@@ -98,3 +99,16 @@ def test_annotation_with_and_without_line():
     assert linked.arrow_patch is not None  # thin line from the text to the point
     assert plain.get_fontsize() == 8  # 8 pt
     assert plain.get_fontstyle() == "italic"  # Arial italic
+
+
+
+
+def test_headline_lines_up_with_first_y_axis():
+    fig, axes = figure.make_figure(panels=(1, 2))
+    text.add_headline(fig, "Headline", subhead="Subhead")
+    text.set_axis_labels(axes[0], y="Temperature change")  # added after the headline on purpose
+    fig.canvas.draw()  # the headline is placed when the figure is drawn
+    renderer = fig.canvas.get_renderer()
+    y_axis_line = axes[0].get_window_extent(renderer).x0  # first panel's y-axis line
+    for t in fig.texts:  # headline and subhead
+        assert abs(t.get_window_extent(renderer).x0 - y_axis_line) < 1  # same left edge, within 1 pixel
