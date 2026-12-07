@@ -162,7 +162,7 @@ ip.annotate(ax, "Volcanic eruption", xy=(1991, -0.3), text_xy=(1995, -0.5))   # 
 
 ### `plot_historical(ax, x, y, label=None)`
 
-Draws historical data as a 0.35 mm black line (`#000000`), on top of all other lines.
+Draws historical data as a 0.5 mm black line (`#000000`), on top of all other lines.
 
 | Argument | Meaning |
 |---|---|

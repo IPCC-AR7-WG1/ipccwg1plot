@@ -20,7 +20,7 @@ def test_historical_line_style():
     _, ax = figure.make_figure()
     line = lines.plot_historical(ax, [1850, 1900, 2020], [0.0, 0.1, 1.1])
     assert line.get_color() == colors.BLACK  # black
-    assert line.get_linewidth() == sizes.mm_to_points(0.35)  # 0.35 mm
+    assert line.get_linewidth() == sizes.mm_to_points(0.5)  # 0.5 mm
     assert line.get_zorder() > 2  # drawn above ordinary lines
 
 

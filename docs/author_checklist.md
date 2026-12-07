@@ -57,5 +57,5 @@ You do not need to check these if you used `make_figure`, the `ip.` text functio
 - Figure sizes and the 225 mm maximum height (p. 14)
 - Arial / Arial Narrow and all font sizes and weights (pp. 15, 18)
 - Text, axis, gridline and background colours, and black written as `#000000` (pp. 17–18)
-- Minimum line widths and the 0.35 mm black historical line (p. 18)
+- Minimum line widths and the 0.5 mm black historical line (p. 18)
 - SVG export with editable text, plus PNG (p. 17)

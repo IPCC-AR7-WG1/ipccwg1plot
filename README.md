@@ -22,7 +22,7 @@
 | Panel title | Arial Bold, 10 pt, `#000000`, starting with a), b), c)… | Guide p. 15, 18 |
 | Axis labels | Arial Bold and Regular, 8 pt | Guide p. 18 |
 | Tick labels | Arial Narrow, 7 pt, `#000000` | Guide p. 18 |
-| Line widths | Colour lines ≥ 0.2 mm; historical data 0.35 mm black; single black lines ≥ 0.09 mm | Guide p. 18 |
+| Line widths | Colour lines ≥ 0.2 mm; historical data 0.5 mm black; single black lines ≥ 0.09 mm | Guide p. 18 |
 | Colours | 12-colour data-visualisation palette (ordered for contrast between neighbouring lines), 2–4 variable palette, AR6 and AR7 scenario colours, Global Warming Levels, black and grey, no data / not assessed `#CAC7C7` | Guide p. 17 |
 | Text colours | Headline, subhead, panel titles, tick labels, line and legend labels, annotations `#000000`; axes and axis labels `#6E6868` on white, `#635F60` on light grey (set automatically) | Guide p. 17–18 |
 | Panel background | Optional light grey box `#F2F2F3` | Guide p. 18 |
@@ -105,7 +105,7 @@ Main functions (full details: [docs/api.md](docs/api.md)):
 | `add_panel_titles(axes, titles)` | Adds panel titles starting with a), b), c)… |
 | `set_axis_labels(ax, x, y, x_detail, y_detail)` | Bold axis labels with optional detail lines |
 | `label_line(ax, line, text)` | Labels a line directly at its end |
-| `plot_historical(ax, x, y, label)` | Draws historical data as a 0.35 mm black line |
+| `plot_historical(ax, x, y, label)` | Draws historical data as a 0.5 mm black line |
 | `annotate(ax, text, xy, text_xy)` | Adds a plain-language annotation |
 | `save_figure(fig, name, folder, png)` | Checks the figure against the guide, then saves SVG (and PNG) |
 | `colors` | All IPCC colours, e.g. `ip.colors.AR6["SSP2-4.5"]` |

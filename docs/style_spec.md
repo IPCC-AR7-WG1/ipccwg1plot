@@ -137,8 +137,8 @@ The "General IPCC colours" on Guide p. 17 (IPCC Blue, Warm Blue, Dark Blue, Warm
 
 | Element | Value | Source | Handling |
 |---|---|---|---|
-| Colour data lines | at least 0.2 mm (0.57 pt) | Guide p. 18 | C |
-| Historical data line | 0.35 mm (0.99 pt), `#000000` | Guide p. 18 | H |
+| Colour data lines | at least 0.2 mm (0.57 pt) | Guide p. 18 (0.35 mm); TSU: 0.5 mm | C |
+| Historical data line | 0.5 mm (1.42 pt), `#000000` | Guide p. 18 | H |
 | Single black lines | at least 0.09 mm (0.26 pt) | Guide p. 18 | C |
 | Default data line width | 0.35 mm (1.0 pt) | Package default | E |
 | Gridlines | horizontal only, `#CAC7C7`, 0.2 mm (0.57 pt) | Guide p. 18 | E |
@@ -217,3 +217,4 @@ These depend on content and cannot be automated (Guide pp. 15–18):
 
 - **2026-11-18**: first version, based on Guide pp. 14–18.
 - **2026-12-07**: annotations changed to Arial italic (TSU review).
+- **2026-12-07**: historical data line 0.5 mm, to stand apart from the AR7 High-to-Low scenario (TSU review).

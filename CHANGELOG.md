@@ -7,6 +7,7 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 ### Changed
 
 - Annotations now use Arial italic, the closest Arial style to the preferred handwritten font.
+- Historical data line is now 0.5 mm (was 0.35 mm), to stand apart from scenario lines of similar tone.
 
 ## [0.1.0] - 2026-11-26
 
