@@ -219,8 +219,7 @@ Runs the style checks without saving. **Returns** the list of problems (empty if
 
 | Name | Type | Contents |
 |---|---|---|
-| `DATA` | list of 12 | Data palette, default order (lines get these automatically) |
-| `DATA_ORIGINAL_ORDER` | list of 12 | Same colours in the order supplied by the TSU |
+| `DATA` | list of 12 | Data palette in TSU order (lines get these automatically) |
 | `DATA_2_TO_4` | list of 4 | Palette for 2–4 variables |
 | `AR6` | dict | SSP scenarios by name: `AR6["SSP2-4.5"]` |
 | `AR7` | dict | AR7 scenarios by code: `AR7["ML"]` |

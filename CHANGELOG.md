@@ -8,6 +8,11 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 
 - Annotations now use Arial italic, the closest Arial style to the preferred handwritten font.
 - Historical data line is now 0.5 mm (was 0.35 mm), to stand apart from scenario lines of similar tone.
+- The data palette `ip.colors.DATA` now uses the TSU order, whose gradual transitions avoid striping.
+
+### Removed
+
+- `ip.colors.DATA_ORIGINAL_ORDER`: use `ip.colors.DATA`, which now has the same order.
 
 ## [0.1.0] - 2026-11-26
 

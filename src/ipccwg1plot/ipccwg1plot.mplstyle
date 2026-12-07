@@ -23,7 +23,7 @@ axes.titlesize: 10                    # panel titles 10 pt
 axes.titleweight: bold                # panel titles bold
 axes.titlecolor: 000000               # panel titles black
 axes.titlelocation: left              # panel titles aligned to the left
-axes.prop_cycle: cycler('color', ['112649', 'CD9452', '96B8CA', '9C3122', '275C7B', 'EAADA0', '965E29', '5492CD', 'DB7A52', 'F5D0CC', 'AE5E53', 'E2C5A3'])  # 12-colour data palette, default order
+axes.prop_cycle: cycler('color', ['112649', '275C7B', '5492CD', '96B8CA', 'F5D0CC', 'EAADA0', 'DB7A52', 'AE5E53', '9C3122', 'E2C5A3', 'CD9452', '965E29'])  # 12-colour data palette, in order
 
 ## Gridlines (spec section 4)
 axes.grid: True                       # show gridlines

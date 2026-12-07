@@ -69,22 +69,12 @@ All colours are written as hex codes. Black is always `#000000`, never `'black'`
 
 ### 3.2 Data-visualisation palette (12 colours)
 
-**Default line order** (ordered so neighbouring lines contrast well):
+Replaces the "up to 10 variables" palette on Guide p. 17 (TSU).
 
-| # | Hex | # | Hex |
-|---|---|---|---|
-| 1 | `#112649` | 7 | `#965E29` |
-| 2 | `#CD9452` | 8 | `#5492CD` |
-| 3 | `#96B8CA` | 9 | `#DB7A52` |
-| 4 | `#9C3122` | 10 | `#F5D0CC` |
-| 5 | `#275C7B` | 11 | `#AE5E53` |
-| 6 | `#EAADA0` | 12 | `#E2C5A3` |
-
-**Original order** (for authors choosing colours by hand):
 `#112649`, `#275C7B`, `#5492CD`, `#96B8CA`, `#F5D0CC`, `#EAADA0`, `#DB7A52`, `#AE5E53`, `#9C3122`, `#E2C5A3`, `#CD9452`, `#965E29`
 
-- The default order is used automatically when an author plots lines without choosing colours. **E**
-- The original order is available by name. **H**
+- Used automatically, in this order, when an author plots lines without choosing colours. **E**
+- The order is this: its gradual transitions meet accessibility needs and avoid strong contrast between neighbouring colours, which would make one line look highlighted and create striping.
 
 ### 3.3 Palette for 2–4 variables
 
@@ -218,3 +208,4 @@ These depend on content and cannot be automated (Guide pp. 15–18):
 - **2026-11-18**: first version, based on Guide pp. 14–18.
 - **2026-12-07**: annotations changed to Arial italic (TSU review).
 - **2026-12-07**: historical data line 0.5 mm, to stand apart from the AR7 High-to-Low scenario (TSU review).
+- **2026-12-07**: single data palette order (TSU order); contrast-ordered version removed (TSU review).

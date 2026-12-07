@@ -16,7 +16,7 @@ def all_colours():
         colors.NO_DATA,
         colors.GRIDLINE,
     ]
-    values += colors.DATA + colors.DATA_ORIGINAL_ORDER + colors.DATA_2_TO_4  # palettes
+    values += colors.DATA + colors.DATA_2_TO_4  # palettes
     values += list(colors.AR6.values()) + list(colors.AR7.values())  # scenarios
     for level in colors.GWL.values():  # each warming level has fill, line and maybe outline
         values += list(level.values())
@@ -40,8 +40,9 @@ def test_palette_sizes():
     assert len(colors.GWL) == 6  # 0, 1.5, 2, 3, 4, 5 °C
 
 
-def test_both_data_orders_hold_the_same_colours():
-    assert sorted(colors.DATA) == sorted(colors.DATA_ORIGINAL_ORDER)  # same set, different order
+def test_data_palette_order():
+    assert colors.DATA[0] == "#112649"  # starts with dark navy (TSU order)
+    assert colors.DATA[-1] == "#965E29"  # ends with brown
     assert len(set(colors.DATA)) == 12  # no colour appears twice
 
 

@@ -23,7 +23,7 @@
 | Axis labels | Arial Bold and Regular, 8 pt | Guide p. 18 |
 | Tick labels | Arial Narrow, 7 pt, `#000000` | Guide p. 18 |
 | Line widths | Colour lines ≥ 0.2 mm; historical data 0.5 mm black; single black lines ≥ 0.09 mm | Guide p. 18 |
-| Colours | 12-colour data-visualisation palette (ordered for contrast between neighbouring lines), 2–4 variable palette, AR6 and AR7 scenario colours, Global Warming Levels, black and grey, no data / not assessed `#CAC7C7` | Guide p. 17 |
+| Colours | 12-colour data-visualisation palette (with gradual transitions), 2–4 variable palette, AR6 and AR7 scenario colours, Global Warming Levels, black and grey, no data / not assessed `#CAC7C7` | Guide p. 17; TSU decisions |
 | Text colours | Headline, subhead, panel titles, tick labels, line and legend labels, annotations `#000000`; axes and axis labels `#6E6868` on white, `#635F60` on light grey (set automatically) | Guide p. 17–18 |
 | Panel background | Optional light grey box `#F2F2F3` | Guide p. 18 |
 | Gridlines | Very light horizontal lines, `#CAC7C7`, 0.2 mm | Guide p. 18 |

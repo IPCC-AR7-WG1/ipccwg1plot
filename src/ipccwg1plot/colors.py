@@ -10,36 +10,21 @@ NO_DATA = "#CAC7C7"  # areas with no data / not assessed
 GRIDLINE = "#CAC7C7"  # very light horizontal gridlines
 
 # Data-visualisation palette (12 colours)
-# Default order: used automatically for lines, ordered so neighbouring lines contrast well
+# Lines get these colours automatically, in this order. The order changes gradually from one colour
+# to the next, so no line looks highlighted by strong contrast with its neighbours.
 DATA = [
     "#112649",  # 1 dark navy
-    "#CD9452",  # 2 ochre
-    "#96B8CA",  # 3 light blue
-    "#9C3122",  # 4 dark red
-    "#275C7B",  # 5 teal blue
+    "#275C7B",  # 2 teal blue
+    "#5492CD",  # 3 IPCC blue
+    "#96B8CA",  # 4 light blue
+    "#F5D0CC",  # 5 pale pink
     "#EAADA0",  # 6 salmon
-    "#965E29",  # 7 brown
-    "#5492CD",  # 8 IPCC blue
-    "#DB7A52",  # 9 orange
-    "#F5D0CC",  # 10 pale pink
-    "#AE5E53",  # 11 muted red
-    "#E2C5A3",  # 12 beige
-]
-
-# Same 12 colours in the other order for choosing colours by hand
-DATA_ORIGINAL_ORDER = [
-    "#112649",
-    "#275C7B",
-    "#5492CD",
-    "#96B8CA",
-    "#F5D0CC",
-    "#EAADA0",
-    "#DB7A52",
-    "#AE5E53",
-    "#9C3122",
-    "#E2C5A3",
-    "#CD9452",
-    "#965E29",
+    "#DB7A52",  # 7 orange
+    "#AE5E53",  # 8 muted red
+    "#9C3122",  # 9 dark red
+    "#E2C5A3",  # 10 beige
+    "#CD9452",  # 11 ochre
+    "#965E29",  # 12 brown
 ]
 
 # Palette for 2-4 variables
