@@ -14,12 +14,20 @@ from .figure import make_figure
 from .lines import plot_historical
 from .save import save_figure
 from .style import apply_style
-from .text import add_headline, add_panel_titles, annotate, label_line, set_axis_labels
+from .text import (
+    add_headline,
+    add_legend,
+    add_panel_titles,
+    annotate,
+    label_line,
+    set_axis_labels,
+)
 
 # Everything that is part of the public interface (what `from ipccwg1plot import *` brings in)
 __all__ = [
     "__version__",
     "add_headline",
+    "add_legend",
     "add_panel_titles",
     "annotate",
     "apply_style",

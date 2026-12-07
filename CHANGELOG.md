@@ -4,6 +4,10 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+### Added
+
+- `add_legend(ax, **kwargs)`: a legend with labels in Arial Narrow 7 pt, for when lines cannot be labelled directly.
+
 ### Changed
 
 - Annotations now use Arial italic, the closest Arial style to the preferred handwritten font.

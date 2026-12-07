@@ -106,6 +106,7 @@ Main functions (full details: [docs/api.md](docs/api.md)):
 | `add_panel_titles(axes, titles)` | Adds panel titles starting with a), b), c)… |
 | `set_axis_labels(ax, x, y, x_detail, y_detail)` | Bold axis labels with optional detail lines |
 | `label_line(ax, line, text)` | Labels a line directly at its end |
+| `add_legend(ax, **kwargs)` | Adds a legend in Arial Narrow 7 pt (when direct labels are not possible) |
 | `plot_historical(ax, x, y, label)` | Draws historical data as a 0.5 mm black line |
 | `annotate(ax, text, xy, text_xy)` | Adds a plain-language annotation |
 | `save_figure(fig, name, folder, png)` | Checks the figure against the guide, then saves SVG (and PNG) |

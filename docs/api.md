@@ -9,7 +9,7 @@ Units: figure sizes in **millimetres**, font sizes in **points**. All values com
 
 1. [Typical workflow](#typical-workflow)
 2. [Creating a figure](#creating-a-figure): `make_figure`
-3. [Text](#text): `add_headline`, `add_panel_titles`, `set_axis_labels`, `label_line`, `annotate`
+3. [Text](#text): `add_headline`, `add_panel_titles`, `set_axis_labels`, `label_line`, `add_legend`, `annotate`
 4. [Lines](#lines): `plot_historical`
 5. [Saving and checking](#saving-and-checking): `save_figure`, `check_figure`
 6. [Colours](#colours): `ip.colors`
@@ -138,6 +138,26 @@ ip.label_line(ax, line, "SSP2-4.5")
 ```
 
 If a line continues into other lines (e.g. observations into projections), use `annotate` instead, so the label does not overlap them.
+
+### `add_legend(ax, **kwargs)`
+
+Adds a legend with labels in Arial Narrow 7 pt, black. **Use it only when lines cannot be labelled
+directly** with `label_line`: the style guide prefers direct labels.
+
+| Argument | Meaning |
+|---|---|
+| `ax` | The panel; lines need a `label=...` when plotted |
+| `**kwargs` | Any other matplotlib legend option, e.g. `loc="upper left"`, `ncols=2` |
+
+**Returns** the legend.
+
+```python
+ax.plot(years, values_a, label="Scenario A")
+ax.plot(years, values_b, label="Scenario B")
+ip.add_legend(ax, loc="upper left")
+```
+
+A plain `ax.legend()` still works, but uses Arial instead of Arial Narrow.
 
 ### `annotate(ax, text, xy, text_xy=None)`
 

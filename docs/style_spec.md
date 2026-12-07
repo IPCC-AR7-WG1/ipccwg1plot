@@ -46,7 +46,7 @@ Fonts are taken from the author's computer; the package does not bundle them.
 | Axis label, detail line (optional) | Arial | Regular | 8 pt | axis grey (section 3.1) | Guide p. 18 | E |
 | Tick labels | Arial Narrow | Regular | 7 pt | `#000000` | Guide p. 18 | E |
 | Direct line labels | Arial Narrow | Regular | 7 pt | `#000000` | Package default | E |
-| Legend labels | Arial Narrow | Regular | 7 pt | `#000000` | Package default | E |
+| Legend labels | Arial Narrow | Regular | 7 pt | `#000000` | TSU (colour); Package default (font, size) | H (`add_legend`) |
 | In-figure description (optional) | Arial | Regular | 8 pt | `#000000` | Guide p. 18; Package default | E |
 | Annotations | Arial | Italic | 8 pt | `#000000` | TSU (colour, italic); Package default (size) | H |
 
@@ -212,3 +212,4 @@ These depend on content and cannot be automated (Guide pp. 15–18):
 - **2026-12-07**: single data palette order (TSU order); contrast-ordered version removed (TSU review).
 - **2026-12-07**: third colour of the 2–4 variable palette corrected to `#A3BDE3` (TSU review).
 - **2026-12-07**: graph area white or light grey, no grey box around panels; y-axis labels centred between panel edge and tick labels; headline and subhead aligned with the first y-axis (TSU review).
+- **2026-12-07**: `add_legend` helper for legends in Arial Narrow 7 pt (matplotlib cannot apply this automatically).

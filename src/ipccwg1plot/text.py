@@ -110,3 +110,17 @@ def annotate(ax, text, xy, text_xy=None):
         fontsize=ANNOTATION_SIZE, color=colors.BLACK, fontweight="normal",
         fontstyle="italic",  # italic: the closest Arial style to the preferred handwritten font (Uberhand Pro)
     )
+
+
+def add_legend(ax, **kwargs):
+    """Add a legend with labels in Arial Narrow 7 pt, black.
+
+    Use this only when lines cannot be labelled directly with label_line (the guide prefers direct labels).
+    Any extra arguments are passed to matplotlib's ax.legend, e.g. loc="upper left".
+    Returns the legend.
+    """
+    return ax.legend(
+        prop={"family": style.active_fonts["narrow"], "size": LABEL_SIZE},  # Arial Narrow 7 pt
+        labelcolor=colors.BLACK,  # black labels
+        **kwargs,
+    )

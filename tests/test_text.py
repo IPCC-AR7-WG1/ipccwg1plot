@@ -2,6 +2,7 @@ import warnings
 
 import matplotlib.pyplot as plt
 import pytest
+from matplotlib.colors import to_hex  # any matplotlib colour -> hex code
 
 from ipccwg1plot import colors, figure, style, text
 
@@ -112,3 +113,13 @@ def test_headline_lines_up_with_first_y_axis():
     y_axis_line = axes[0].get_window_extent(renderer).x0  # first panel's y-axis line
     for t in fig.texts:  # headline and subhead
         assert abs(t.get_window_extent(renderer).x0 - y_axis_line) < 1  # same left edge, within 1 pixel
+
+
+def test_legend_uses_narrow_font():
+    _, ax = figure.make_figure()
+    ax.plot([0, 1], [0, 1], label="Observed")
+    legend = text.add_legend(ax, loc="upper left")  # extra arguments go to matplotlib
+    label = legend.get_texts()[0]
+    assert label.get_fontfamily() == [style.active_fonts["narrow"]]  # Arial Narrow (or substitute)
+    assert label.get_fontsize() == 7  # 7 pt
+    assert to_hex(label.get_color()).upper() == colors.BLACK  # black
