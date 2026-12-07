@@ -4,6 +4,10 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+### Changed
+
+- Annotations now use Arial italic, the closest Arial style to the preferred handwritten font.
+
 ## [0.1.0] - 2026-11-26
 
 First pilot release. Design review is in progress.

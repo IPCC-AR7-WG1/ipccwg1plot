@@ -8,7 +8,7 @@ MARGIN_MM = 2  # gap between the figure edge and the headline, and below the sub
 HEADLINE_SIZE = 14  # headline: Arial Bold 14 pt
 SUBHEAD_SIZE = 10  # subhead: Arial 10 pt
 LABEL_SIZE = 7  # line labels: Arial Narrow 7 pt
-ANNOTATION_SIZE = 8  # annotations: Arial 8 pt
+ANNOTATION_SIZE = 8  # annotations: Arial italic 8 pt (closest to the preferred handwritten style)
 DETAIL_SIZE = 8  # axis label detail line: Arial 8 pt, regular
 LINE_LABEL_GAP_PT = 3  # gap between the end of a line and its label, in points
 
@@ -143,4 +143,5 @@ def annotate(ax, text, xy, text_xy=None):
     return ax.annotate(
         text, xy=xy, xytext=text_xy, arrowprops=arrow,
         fontsize=ANNOTATION_SIZE, color=colors.BLACK, fontweight="normal",
+        fontstyle="italic",  # italic: the closest Arial style to the preferred handwritten font (Uberhand Pro)
     )

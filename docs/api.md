@@ -141,7 +141,7 @@ If a line continues into other lines (e.g. observations into projections), use `
 
 ### `annotate(ax, text, xy, text_xy=None)`
 
-Adds a plain-language annotation (Arial 8 pt, black).
+Adds a plain-language annotation (Arial italic 8 pt, black).
 
 | Argument | Meaning |
 |---|---|

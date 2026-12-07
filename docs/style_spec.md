@@ -48,7 +48,7 @@ Fonts are taken from the author's computer; the package does not bundle them.
 | Direct line labels | Arial Narrow | Regular | 7 pt | `#000000` | Package default | E |
 | Legend labels | Arial Narrow | Regular | 7 pt | `#000000` | Package default | E |
 | In-figure description (optional) | Arial | Regular | 8 pt | `#000000` | Guide p. 18; Package default | E |
-| Annotations | Arial | Regular | 8 pt | `#000000` | Package default | H |
+| Annotations | Arial | Italic | 8 pt | `#000000` | TSU (colour, italic); Package default (size) | H |
 
 - Sizes in the guide are **minimum** sizes (Guide p. 15). The package uses exactly these sizes.
 - Panel titles start with a lowercase letter and a closing bracket: `a)`, `b)`, `c)`, then the title (Guide p. 15). **E**
@@ -166,7 +166,7 @@ The "General IPCC colours" on Guide p. 17 (IPCC Blue, Warm Blue, Dark Blue, Warm
 | Label lines directly at their end where possible, instead of a legend | Guide p. 16, 18 | H, A |
 | All visual cues (colours, symbols, points, arrows) are labelled directly or in a legend | Guide p. 18 | A |
 | Use annotations to explain complex parts in plain language | Guide p. 16 | H, A |
-| Annotations ideally use a handwritten-style font (e.g. Uberhand Pro); the package uses Arial because Uberhand Pro is a commercial font | Guide p. 16; Proposed | E |
+| Annotations ideally use a handwritten-style font (e.g. Uberhand Pro); the package uses Arial italic, the closest Arial style, because Uberhand Pro is a commercial font | Guide p. 16; TSU | E |
 
 ## 7. Export
 
@@ -205,7 +205,7 @@ These depend on content and cannot be automated (Guide pp. 15–18):
 |---|---|---|
 | 1 | Font and size of line labels and legend labels | Arial Narrow, 7 pt |
 | 2 | Size of in-figure description and annotations | Arial, 8 pt |
-| 3 | Annotation font (Uberhand Pro is commercial) | Arial |
+| 3 | Annotation font (Uberhand Pro is commercial) | Arial italic (changed 7 December 2026) |
 | 4 | Default data line width | 0.35 mm (1.0 pt) |
 | 5 | Axis line and tick mark width | 0.2 mm (0.57 pt) |
 | 6 | Axis lines | left and bottom only; outward ticks |
@@ -216,3 +216,4 @@ These depend on content and cannot be automated (Guide pp. 15–18):
 ## Change log
 
 - **2026-11-18**: first version, based on Guide pp. 14–18.
+- **2026-12-07**: annotations changed to Arial italic (TSU review).

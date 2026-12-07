@@ -97,3 +97,4 @@ def test_annotation_with_and_without_line():
     assert plain.arrow_patch is None  # no connecting line
     assert linked.arrow_patch is not None  # thin line from the text to the point
     assert plain.get_fontsize() == 8  # 8 pt
+    assert plain.get_fontstyle() == "italic"  # Arial italic
