@@ -31,6 +31,16 @@ Changes from the TSU design review. First public release.
 
 - Third colour of the 2–4 variable palette corrected to `#A3BDE3` (was `#4E8FCC`, an error in the style guide).
 
+### Known issues
+
+- Long panel titles do not wrap and can be cut off when panels sit side by side; keep titles short.
+- On Windows, scripts that open plot windows with the Python installed by uv may fail with an
+  `init.tcl` error; see Troubleshooting in the README. Notebooks are not affected.
+
+## [0.1.0] - 2026-11-25
+
+First pilot release. Design review by the TSU is in progress; figures may change in a later version.
+
 ### Added
 
 - **Figures:** `make_figure` with the three style-guide sizes (presentation 180 × 100 mm, full page 180 × up to 225 mm, single column 88 × up to 225 mm), panels in reading order, and the optional light grey panel background `#F2F2F3` with matching axis grey.
@@ -48,4 +58,4 @@ Changes from the TSU design review. First public release.
 ### Known issues
 
 - Long panel titles do not wrap and can be cut off when panels sit side by side; keep titles short.
-- On Windows, scripts that open plot windows with the Python installed by uv may fail with an `init.tcl` error; see Troubleshooting in the README. Notebooks are not affected.S
+- On Windows, scripts that open plot windows with the Python installed by uv may fail with an `init.tcl` error; see Troubleshooting in the README. Notebooks are not affected.
