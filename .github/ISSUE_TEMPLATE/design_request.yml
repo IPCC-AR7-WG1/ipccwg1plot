@@ -1,0 +1,23 @@
+name: Design question or feature request
+description: Suggest a change to the figure design, or a new feature
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What would you like?
+      description: Describe the change or feature, and the figure or situation where you need it.
+    validations:
+      required: true
+  - type: input
+    id: guide-page
+    attributes:
+      label: Style guide page (if any)
+      description: The page of the AR7 IPCC Visual Style Guide for Authors this relates to.
+      placeholder: "p. 18"
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A sketch, screenshot or code showing what you have in mind (with made-up data).

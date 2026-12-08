@@ -1,13 +1,15 @@
 # Package metadata
 [project]
 name = "ipccwg1plot"
-version = "0.1.0"
+version = "0.2.0"
 description = "Matplotlib styling for IPCC AR7 Working Group I graphs, following the AR7 IPCC Visual Style Guide for Authors."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [
-    { name = "Aditya Narayan Rai and Mai Hong" }
+    { name = "Aditya Narayan Rai" },
+    { name = "Mai Hong" },
+    { name = "Arlene Birt" },
 ]
 requires-python = ">=3.10" 
 

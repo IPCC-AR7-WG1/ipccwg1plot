@@ -5,7 +5,7 @@ import ipccwg1plot  # import the package exactly as an author would
 
 
 def test_version():
-    assert ipccwg1plot.__version__ == "0.1.0"  # passes only if the package installed and imported correctly
+    assert ipccwg1plot.__version__ == "0.2.0"  # passes only if the package installed and imported correctly
 
 
 def test_public_functions_available():

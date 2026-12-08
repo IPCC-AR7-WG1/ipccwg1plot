@@ -3,7 +3,7 @@
 Importing the package applies the IPCC style to matplotlib straight away.
 """
 
-__version__ = "0.1.0"  # package version; keep in sync with pyproject.toml
+__version__ = "0.2.0"  # package version; keep in sync with pyproject.toml
 
 # Modules authors may want to use directly, e.g. colors.AR6["SSP2-4.5"]
 from . import colors, sizes

@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in ipccwg1plot does not work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem! Please fill in the sections below.
+        Use made-up data in your example: do not paste unpublished report material.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem, and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code to reproduce the problem
+      description: The shortest code that shows the problem, with made-up data. It is formatted as Python automatically.
+      render: python
+    validations:
+      required: false
+  - type: textarea
+    id: output
+    attributes:
+      label: Error message or warnings
+      description: Copy the full error message or warnings, if any. It is formatted as plain text automatically.
+      render: text
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: If the problem is about how a figure looks, drag and drop a screenshot here.
+  - type: input
+    id: version
+    attributes:
+      label: ipccwg1plot version
+      description: 'Find it with: python -c "import ipccwg1plot; print(ipccwg1plot.__version__)"'
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python version and operating system
+      placeholder: "Python 3.12, Windows 11"
+    validations:
+      required: true

@@ -4,9 +4,14 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
+Changes from the TSU design review. First public release.
+
 ### Added
 
 - `add_legend(ax, **kwargs)`: a legend with labels in Arial Narrow 7 pt, for when lines cannot be labelled directly.
+- GitHub issue forms for bug reports and design or feature requests; README section on reporting problems.
 
 ### Changed
 
@@ -25,10 +30,6 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 ### Fixed
 
 - Third colour of the 2–4 variable palette corrected to `#A3BDE3` (was `#4E8FCC`, an error in the style guide).
-
-## [0.1.0] - 2026-11-26
-
-First pilot release. Design review is in progress.
 
 ### Added
 
