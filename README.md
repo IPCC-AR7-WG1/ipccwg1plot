@@ -174,6 +174,23 @@ problem can find the answer, and each fix is linked to the issue it solves.
    - **Bug report**: something does not work as expected
    - **Design question or feature request**: a change to the figure design, or a new feature
 
+## Contributing code
+
+Code changes are welcome through **pull requests**. Changes cannot be pushed to the `main` branch directly: every change is reviewed by a maintainer and must pass the automated tests before it is merged.
+
+1. **Open an issue first** describing the change, so it can be discussed before you write code.
+2. **Fork** the repository on GitHub and create a branch for your change.
+3. **Make the change**, following the existing style: line-by-line comments, values taken from [docs/style_spec.md](docs/style_spec.md), and a test for anything new.
+4. **Run the checks** before pushing:
+
+   ```bash
+   uv run ruff check .
+   uv run pytest -q
+   ```
+
+5. **Open a pull request** to `main`, linking the issue (e.g. "Fixes #12").
+   GitHub Actions runs the tests automatically, and a maintainer reviews the change.
+
 ### What a good issue looks like
 
 A good issue lets someone else see the problem on their own computer within a few minutes:
