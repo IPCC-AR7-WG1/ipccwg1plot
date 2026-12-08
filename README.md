@@ -90,7 +90,7 @@ temperature = (years - 1850) ** 2 / 25000  # example data
 
 fig, ax = ip.make_figure()  # 180 x 100 mm, the preferred presentation format
 ip.add_headline(fig, "Global surface temperature has risen since 1850",
-                subhead="Annual mean, relative to 1850–1900")
+                subhead="Annual mean, relative to 1850–1900 (imaginary, placeholder data)"))
 ip.plot_historical(ax, years, temperature, label="Observed")
 ip.set_axis_labels(ax, y="Temperature change", y_detail="relative to 1850–1900 (°C)")
 
@@ -124,7 +124,7 @@ Notebooks in the [examples](examples) folder, each with its finished figures sho
 | [04_warming_levels.ipynb](examples/04_warming_levels.ipynb) | Global Warming Level line and fill colours |
 | [05_colour_gallery.ipynb](examples/05_colour_gallery.ipynb) | Every colour in the package, with hex codes and names |
 
-All example data is made up.
+All example data is imaginary, placeholder data.
 
 ## Documentation
 

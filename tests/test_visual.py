@@ -31,7 +31,7 @@ def draw_quickstart():
     temperature = (years - 1850) ** 2 / 25000  # example data (no randomness, so always identical)
     fig, ax = ip.make_figure()
     ip.add_headline(fig, "Global surface temperature has risen since 1850",
-                    subhead="Annual mean, relative to 1850–1900")
+                    subhead="Annual mean, relative to 1850–1900 (imaginary, placeholder data)")
     ip.plot_historical(ax, years, temperature, label="Observed")
     ip.set_axis_labels(ax, y="Temperature change", y_detail="relative to 1850–1900 (°C)")
     return fig

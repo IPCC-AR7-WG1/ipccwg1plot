@@ -16,6 +16,7 @@ All notable changes to `ipccwg1plot` are recorded here. The format follows [Keep
 - `make_figure(background=True)` now makes only the graph area light grey; the grey box around whole panels is removed.
 - Y-axis labels are centred between the panel's edge and its tick labels.
 - The headline and subhead now start exactly on the first panel's y-axis line.
+- Example figures now say "imaginary, placeholder data"; the warming-levels example no longer uses reference lines.
 
 ### Removed
 
